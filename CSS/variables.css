@@ -1,0 +1,11 @@
+:root {
+    --primary-bg: #10151f;
+    --secondary-bg: #1b2333;
+    --borders: #303d52;
+    --primary-accent: #c83d50;
+    --secondary-accent: #62b4e5;
+    --primary-text: #e4eaf2;
+    --secondary-text: #95a3b5;
+    --regular-font: "Inter";
+    --accent-font: "Oxanium";
+}
