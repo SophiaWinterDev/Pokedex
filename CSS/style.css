@@ -15,8 +15,9 @@ body {
     align-items: center;
 }
 
-/* #region header */
-header {
+/* #region header and footer */
+header,
+footer {
     width: 100%;
     display: flex;
     justify-content: space-between;
@@ -30,15 +31,24 @@ header {
     gap: 15px;
 }
 
-header img {
+header img,
+footer img {
     width: 40px;
 }
 
-header p {
+header p,
+footer .logo p {
     font-family: var(--accent-font);
-    font-size: clamp(30px, 3vw, 40px);
     font-weight: 700;
     margin-bottom: -5px;
+}
+
+header p {
+    font-size: clamp(30px, 3vw, 40px);
+}
+
+footer .logo p {
+    font-size: clamp(20px, 3vw, 24px);
 }
 
 .search-bar {
@@ -74,10 +84,30 @@ header p {
     background-image: url(../assets/icon/search-icon.png);
     background-repeat: no-repeat;
 }
+
+footer > p,
+footer > a {
+    font-size: clamp(16px, 3vw, 18px);
+}
+
+footer > p {
+    color: var(--secondary-text);
+}
+
+footer > p a {
+    font-weight: bold;
+    text-decoration: underline 1px;
+    text-underline-offset: 5px;
+    color: var(--secondary-text);
+}
 /* #endregion */
 
 main {
     flex: 1;
+}
+
+a {
+    text-decoration: none;
 }
 
 button {
