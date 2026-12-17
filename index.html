@@ -13,6 +13,7 @@
         <link rel="stylesheet" href="./CSS/variables.css" />
         <link rel="stylesheet" href="./CSS/style.css" />
         <link rel="stylesheet" href="./CSS/main.css" />
+        <link rel="stylesheet" href="./CSS/types.css" />
     </head>
     <body>
         <header>
@@ -31,15 +32,62 @@
                 </form>
             </search>
         </header>
-        <hr />
-        <main></main>
-        <hr />
+        <hr class="divider" />
+        <main>
+            <div class="main-headline">
+                <h1>National Pokédex</h1>
+                <p>24 Pokémon loaded</p>
+            </div>
+            <section class="pkmn-gallery">
+                <div class="card grass">
+                    <div class="card-content">
+                        <p>#001</p>
+                        <hr class="grass" />
+                        <h2>Bulbasaur</h2>
+                        <div class="types">
+                            <p class="type grass-type">Grass</p>
+                            <p class="type poison-type">Poison</p>
+                        </div>
+                    </div>
+                    <img src="" alt="Test" />
+                </div>
+                <div class="card psychic">
+                    <div class="card-content">
+                        <p>#001</p>
+                        <hr class="psychic" />
+                        <h2>Bulbasaur</h2>
+                        <div class="types">
+                            <p class="type psychic-type">Psychic</p>
+                            <p class="type poison-type">Poison</p>
+                        </div>
+                    </div>
+                    <img src="" alt="Test" />
+                </div>
+                <div class="card poison">
+                    <div class="card-content">
+                        <p>#001</p>
+                        <hr class="poison" />
+                        <h2>Bulbasaur</h2>
+                        <div class="types">
+                            <p class="type grass-type">Grass</p>
+                            <p class="type poison-type">Poison</p>
+                        </div>
+                    </div>
+                    <img src="" alt="Test" />
+                </div>
+            </section>
+            <button class="more-button">Load more Pokémon</button>
+        </main>
+        <hr class="divider" />
         <footer>
             <div class="logo">
                 <img src="./assets/icon/logo.png" alt="" />
                 <p>Pokédex</p>
             </div>
-            <p>Powered by <a href="https://pokeapi.co/" target="_blank">PokéAPI</a></p>
+            <p>
+                Powered by
+                <a href="https://pokeapi.co/" target="_blank">PokéAPI</a>
+            </p>
             <a href="./HTML/imprint.html">Imprint</a>
         </footer>
     </body>

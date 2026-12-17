@@ -1,0 +1,183 @@
+/* #region types for type-badges */
+.normal-type {
+    background-color: #bbbbaa;
+    border: 2px solid #ddddd5;
+}
+
+.fighting-type {
+    background-color: #bb5544;
+    border: 2px solid #ddaaa2;
+}
+
+.flying-type {
+    background-color: #96caff;
+    border: 2px solid #cbe5ff;
+}
+
+.poison-type {
+    background-color: #9553cd;
+    border: 2px solid #caa9e6;
+}
+
+.ground-type {
+    background-color: #a67439;
+    border: 2px solid #d3ba9c;
+}
+
+.rock-type {
+    background-color: #bbaa66;
+    border: 2px solid #ddd5b3;
+}
+
+.bug-type {
+    background-color: #92c12a;
+    border: 2px solid #c9e095;
+}
+
+.ghost-type {
+    background-color: #6e4370;
+    border: 2px solid #b7a1b8;
+}
+
+.steel-type {
+    background-color: #aaaabb;
+    border: 2px solid #d5d5dd;
+}
+
+.fire-type {
+    background-color: #ff421c;
+    border: 2px solid #ffa18e;
+}
+
+.water-type {
+    background-color: #2c9be3;
+    border: 2px solid #96cdf1;
+}
+
+.grass-type {
+    background-color: #62bc5a;
+    border: 2px solid #b1dead;
+}
+
+.electric-type {
+    background-color: #ffdc00;
+    border: 2px solid #ffee80;
+}
+
+.psychic-type {
+    background-color: #ff6380;
+    border: 2px solid #ffb1c0;
+}
+
+.ice-type {
+    background-color: #74cfc0;
+    border: 2px solid #bae7e0;
+}
+
+.dragon-type {
+    background-color: #5670be;
+    border: 2px solid #abb8df;
+}
+
+.dark-type {
+    background-color: #4e4545;
+    border: 2px solid #a7a2a2;
+}
+
+.fairy-type {
+    background-color: #ec8fe6;
+    border: 2px solid #f6c7f3;
+}
+/* #endregion */
+
+/* #region types for cards */
+.normal {
+    background-color: #33352f;
+    border: 1px solid #777b6a;
+}
+
+.fighting {
+    background-color: #412d2d;
+    border: 1px solid #a16a60;
+}
+
+.flying {
+    background-color: #2b3749;
+    border: 1px solid #7896ba;
+}
+
+.poison {
+    background-color: #372a49;
+    border: 1px solid #8a68b2;
+}
+
+.ground {
+    background-color: #3d3228;
+    border: 1px solid #94764f;
+}
+
+.rock {
+    background-color: #3d392d;
+    border: 1px solid #a19762;
+}
+
+.bug {
+    background-color: #303b26;
+    border: 1px solid #839b4d;
+}
+
+.ghost {
+    background-color: #382c3d;
+    border: 1px solid #946b9b;
+}
+
+.steel {
+    background-color: #333946;
+    border: 1px solid #858fa3;
+}
+
+.fire {
+    background-color: #472c29;
+    border: 1px solid #b96b50;
+}
+
+.water {
+    background-color: #203b50;
+    border: 1px solid #548eb4;
+}
+
+.grass {
+    background-color: #2b3d30;
+    border: 1px solid #6b9e6c;
+}
+
+.electric {
+    background-color: #403b25;
+    border: 1px solid #baa34d;
+}
+
+.psychic {
+    background-color: #452d3b;
+    border: 1px solid #b9748f;
+}
+
+.ice {
+    background-color: #273e40;
+    border: 1px solid #6aa7a2;
+}
+
+.dragon {
+    background-color: #2d314f;
+    border: 1px solid #7285bb;
+}
+
+.dark {
+    background-color: #302c2d;
+    border: 1px solid #837478;
+}
+
+.fairy {
+    background-color: #423044;
+    border: 1px solid #aa78aa;
+}
+/* #endregion */
