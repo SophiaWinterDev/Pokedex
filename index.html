@@ -14,9 +14,13 @@
         <link rel="stylesheet" href="./CSS/style.css" />
         <link rel="stylesheet" href="./CSS/main.css" />
         <link rel="stylesheet" href="./CSS/types.css" />
+        <link rel="stylesheet" href="./CSS/dialog.css" />
+
+        <script defer src="./JS/templates.js"></script>
+        <script defer src="./JS/script.js"></script>
     </head>
     <body>
-        <header>
+        <header class="header">
             <a class="logo" href="./index.html">
                 <img src="./assets/icon/logo.png" alt="" />
                 <p>Pokédex</p>
@@ -39,7 +43,7 @@
                 <p>24 Pokémon loaded</p>
             </div>
             <section class="pkmn-gallery">
-                <div class="card grass">
+                <div class="card grass" onclick="openCardDialog()">
                     <div class="card-content">
                         <p>#001</p>
                         <hr class="grass" />
@@ -51,7 +55,7 @@
                     </div>
                     <img src="" alt="Test" />
                 </div>
-                <div class="card psychic">
+                <div class="card psychic" onclick="openCardDialog()">
                     <div class="card-content">
                         <p>#001</p>
                         <hr class="psychic" />
@@ -63,7 +67,7 @@
                     </div>
                     <img src="" alt="Test" />
                 </div>
-                <div class="card poison">
+                <div class="card poison" onclick="openCardDialog()">
                     <div class="card-content">
                         <p>#001</p>
                         <hr class="poison" />
@@ -77,6 +81,111 @@
                 </div>
             </section>
             <button class="more-button">Load more Pokémon</button>
+            <dialog id="cardDialog">
+                <div class="dialog-layout">
+                    <header class="dialog-header">
+                        <div class="header-content">
+                            <p>#001</p>
+                            <hr />
+                            <h2>Bulbasaur</h2>
+                            <div class="types">
+                                <p class="type grass-type">Grass</p>
+                                <p class="type poison-type">Poison</p>
+                            </div>
+                        </div>
+                        <button
+                            class="close-button"
+                            aria-label="Close dialog"
+                            onclick="closeCardDialog()"
+                        ></button>
+                    </header>
+                    <section class="dialog-image">
+                        <button
+                            class="previous-button"
+                            aria-label="Show previous Pokémon"
+                        ></button>
+                        <img src="" alt="Test" />
+                        <button
+                            class="next-button"
+                            aria-label="Show next Pokémon"
+                        ></button>
+                    </section>
+                    <section class="dialog-details">
+                        <div class="tabs">
+                            <button
+                                class="tab-button tab-active"
+                                onclick="showTab('overview')"
+                            >
+                                Overview
+                            </button>
+                            <button
+                                class="tab-button"
+                                onclick="showTab('stats')"
+                            >
+                                Base Stats
+                            </button>
+                        </div>
+                        <div class="details-content">
+                            <!-- <p>
+                                Lorem ipsum dolor sit amet consectetur
+                                adipisicing elit. Corrupti illo aperiam
+                                accusamus nemo autem a quisquam vitae modi, quo
+                                eius iste recusandae fuga eveniet animi
+                                molestias magnam nisi consequatur possimus?
+                            </p>
+                            <hr />
+                            <div class="overview-stats">
+                                <div class="overview-stat">
+                                    <p class="stat-headline">Height</p>
+                                    <p>0.7 m</p>
+                                </div>
+                                <div class="overview-stat">
+                                    <p class="stat-headline">Weight</p>
+                                    <p>6.9 kg</p>
+                                </div>
+                                <div class="overview-stat">
+                                    <p class="stat-headline">Category</p>
+                                    <p>Seed Pokémon</p>
+                                </div>
+                                <div class="overview-stat">
+                                    <p class="stat-headline">Ability</p>
+                                    <p>Overgrow</p>
+                                </div>
+                            </div> -->
+                            <div class="base-stat">
+                                <label for="hpProgress">HP</label>
+                                <span>45</span>
+                                <progress id="hpProgress" value="45" max="100"></progress>
+                            </div>
+                            <div class="base-stat">
+                                <label for="attackProgress">Attack</label>
+                                <span>49</span>
+                                <progress id="attackProgress" value="49" max="100"></progress>
+                            </div>
+                            <div class="base-stat">
+                                <label for="defenseProgress">Defense</label>
+                                <span>49</span>
+                                <progress id="defenseProgress" value="49" max="100"></progress>
+                            </div>
+                            <div class="base-stat">
+                                <label for="spAttackProgress">Sp. Attack</label>
+                                <span>65</span>
+                                <progress id="spAttackProgress" value="65" max="100"></progress>
+                            </div>
+                            <div class="base-stat">
+                                <label for="spDefenseProgress">Sp. Defense</label>
+                                <span>65</span>
+                                <progress id="spDefenseProgress" value="65" max="100"></progress>
+                            </div>
+                            <div class="base-stat">
+                                <label for="speedProgress">Speed</label>
+                                <span>45</span>
+                                <progress id="speedProgress" value="45" max="100"></progress>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </dialog>
         </main>
         <hr class="divider" />
         <footer>

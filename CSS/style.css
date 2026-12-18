@@ -16,7 +16,7 @@ body {
 }
 
 /* #region header and footer */
-header,
+.header,
 footer {
     width: 100%;
     display: flex;
@@ -31,19 +31,19 @@ footer {
     gap: 15px;
 }
 
-header img,
+.header img,
 footer img {
     width: 40px;
 }
 
-header p,
+.header p,
 footer .logo p {
     font-family: var(--accent-font);
     font-weight: 700;
     margin-bottom: -5px;
 }
 
-header p {
+.header p {
     font-size: clamp(30px, 3vw, 40px);
 }
 
