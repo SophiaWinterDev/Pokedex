@@ -51,12 +51,17 @@ async function getDataForPokemon() {
 }
 
 async function loadPokemon() {
-    for (let index = 0; index < 20; index++) {
+    let endIndex = Math.min(
+        allPokemon.length + 20,
+        pokedex.pokemon_entries.length,
+    );
+    for (let index = allPokemon.length; index < endIndex; index++) {
         pokemonSpecies = await getDataForPokemonSpecies(index);
         pokemon = await getDataForPokemon();
         allPokemonSpecies.push(pokemonSpecies);
         allPokemon.push(pokemon);
     }
+    renderPokemon();
 }
 
 function renderPokemon() {
@@ -78,7 +83,6 @@ function renderTypes(pokemonIndex) {
     }
     return typesHTML;
 }
-// pokedex.pokemon_entries.length
 
 // #region dialog
 function openCardDialog(index) {

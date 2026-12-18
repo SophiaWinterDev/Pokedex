@@ -112,31 +112,31 @@ function getHTMLForBaseStats(index) {
     <div class="base-stat">
         <label for="hpProgress">HP</label>
         <span>${allPokemon[index].stats[0].base_stat}</span>
-        <progress id="hpProgress" value="${allPokemon[index].stats[0].base_stat}" max="100"></progress>
+        <progress id="hpProgress" value="${allPokemon[index].stats[0].base_stat}" max="160"></progress>
     </div>
     <div class="base-stat">
         <label for="attackProgress">Attack</label>
         <span>${allPokemon[index].stats[1].base_stat}</span>
-        <progress id="attackProgress" value="${allPokemon[index].stats[1].base_stat}" max="100"></progress>
+        <progress id="attackProgress" value="${allPokemon[index].stats[1].base_stat}" max="160"></progress>
     </div>
     <div class="base-stat">
         <label for="defenseProgress">Defense</label>
         <span>${allPokemon[index].stats[2].base_stat}</span>
-        <progress id="defenseProgress" value="${allPokemon[index].stats[2].base_stat}" max="100"></progress>
+        <progress id="defenseProgress" value="${allPokemon[index].stats[2].base_stat}" max="160"></progress>
     </div>
     <div class="base-stat">
         <label for="spAttackProgress">Sp. Attack</label>
         <span>${allPokemon[index].stats[3].base_stat}</span>
-        <progress id="spAttackProgress" value="${allPokemon[index].stats[3].base_stat}" max="100"></progress>
+        <progress id="spAttackProgress" value="${allPokemon[index].stats[3].base_stat}" max="160"></progress>
     </div>
     <div class="base-stat">
         <label for="spDefenseProgress">Sp. Defense</label>
         <span>${allPokemon[index].stats[4].base_stat}</span>
-        <progress id="spDefenseProgress" value="${allPokemon[index].stats[4].base_stat}" max="100"></progress>
+        <progress id="spDefenseProgress" value="${allPokemon[index].stats[4].base_stat}" max="160"></progress>
     </div>
     <div class="base-stat">
         <label for="speedProgress">Speed</label>
         <span>${allPokemon[index].stats[5].base_stat}</span>
-        <progress id="speedProgress" value="${allPokemon[index].stats[5].base_stat}" max="100"></progress>
+        <progress id="speedProgress" value="${allPokemon[index].stats[5].base_stat}" max="160"></progress>
     </div>`;
 }
