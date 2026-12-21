@@ -45,6 +45,10 @@ dialog {
     border: 1px solid var(--primary-accent);
 }
 
+.dialog-image img {
+    width: 240px;
+}
+
 .header-content {
     display: flex;
     flex-direction: column;

@@ -4,6 +4,8 @@ let pokemon;
 let allPokemonSpecies = [];
 let allPokemon = [];
 
+let tiltFrame = 0;
+
 async function init() {
     pokedex = await getDataForPokedex();
     await loadPokemon();
@@ -86,14 +88,7 @@ function renderTypes(pokemonIndex) {
 
 // #region dialog
 function openCardDialog(index) {
-    const HEADER_REF = document.getElementById("dialogHeader");
-    const IMAGE_REF = document.getElementById("dialogImage");
-    const DETAILS_REF = document.getElementById("dialogDetails");
-    HEADER_REF.innerHTML = getHTMLForDialogHeader(index);
-    IMAGE_REF.innerHTML = getHTMLForDialogImage(index);
-    DETAILS_REF.innerHTML = getHTMLForDialogDetails(index);
-    const DETAILS_CONTENT_REF = document.getElementById("detailsContent");
-    DETAILS_CONTENT_REF.innerHTML = getHTMLForOverview(index);
+    showPokemon(index);
     document.getElementById("cardDialog").showModal();
 }
 
@@ -107,10 +102,81 @@ function bubblingPrevention(event) {
 
 function renderTab(category, index) {
     const DETAILS_CONTENT_REF = document.getElementById("detailsContent");
+    document.querySelectorAll("button.tab-button").forEach((button) => {
+        button.classList.toggle("tab-active");
+    });
     if (category === "overview") {
         DETAILS_CONTENT_REF.innerHTML = getHTMLForOverview(index);
-    } else {
+    } else if (category === "stats") {
         DETAILS_CONTENT_REF.innerHTML = getHTMLForBaseStats(index);
     }
+}
+
+function showPokemon(index) {
+    const HEADER_REF = document.getElementById("dialogHeader");
+    const IMAGE_REF = document.getElementById("dialogImage");
+    const DETAILS_REF = document.getElementById("dialogDetails");
+    HEADER_REF.innerHTML = getHTMLForDialogHeader(index);
+    IMAGE_REF.innerHTML = getHTMLForDialogImage(index);
+    DETAILS_REF.innerHTML = getHTMLForDialogDetails(index);
+    const DETAILS_CONTENT_REF = document.getElementById("detailsContent");
+    DETAILS_CONTENT_REF.innerHTML = getHTMLForOverview(index);
+}
+
+function showPreviousPokemon(index) {
+    const FIRST_INDEX = 0;
+    if (index > FIRST_INDEX) {
+        index--;
+        showPokemon(index);
+    }
+}
+
+function showNextPokemon(index) {
+    if (index < allPokemon.length) {
+        index++;
+        showPokemon(index);
+    }
+}
+// #endregion
+
+// #region hover
+function tiltCard(event, card) {
+    if (event.pointerType === "touch") return;
+    const rect = card.getBoundingClientRect();
+    const x = ((event.clientX - rect.left) / rect.width) * 100;
+    const y = ((event.clientY - rect.top) / rect.height) * 100;
+    card.classList.remove("back");
+    setCardRotation(card, x, y);
+    setCardLighting(card, x, y);
+}
+
+function scheduleCardTilt(event, card) {
+    cancelAnimationFrame(tiltFrame);
+    tiltFrame = requestAnimationFrame(() => {
+        tiltCard(event, card);
+    });
+}
+
+function setCardRotation(card, x, y) {
+    const MAX_TILT = 10;
+    const HOVER_SCALE = 1.03;
+    card.style.setProperty("--rx", `${(y / 50 - 1) * MAX_TILT}deg`);
+    card.style.setProperty("--ry", `${(1 - x / 50) * MAX_TILT}deg`);
+    card.style.setProperty("--scale", HOVER_SCALE);
+}
+
+function setCardLighting(card, x, y) {
+    card.style.setProperty("--mx", `${x}%`);
+    card.style.setProperty("--my", `${y}%`);
+    card.style.setProperty("--hx", `${100 - x}%`);
+    card.style.setProperty("--hy", `${100 - y}%`);
+}
+
+function resetCard(card) {
+    cancelAnimationFrame(tiltFrame);
+    card.classList.add("back");
+    card.style.setProperty("--rx", "0deg");
+    card.style.setProperty("--ry", "0deg");
+    card.style.setProperty("--scale", 1);
 }
 // #endregion

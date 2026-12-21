@@ -1,6 +1,9 @@
 function getHTMLForCard(index) {
     return `
-    <div class="card ${allPokemon[index].types[0].type.name}" onclick="openCardDialog(${index})">
+    <div class="card ${allPokemon[index].types[0].type.name}"
+        onclick="openCardDialog(${index})"
+        onpointermove="scheduleCardTilt(event, this)"
+        onpointerleave="resetCard(this)">
         <div class="card-content">
             <p>#${allPokemon[index].id}</p>
             <hr class="${allPokemon[index].types[0].type.name}" />
@@ -42,11 +45,13 @@ function getHTMLForDialogImage(index) {
     <button
         class="previous-button"
         aria-label="Show previous Pokémon"
+        onclick="showPreviousPokemon(${index})"
     ></button>
     <img src="${allPokemon[index].sprites.front_default}" alt="${allPokemon[index].name}" />
     <button
         class="next-button"
         aria-label="Show next Pokémon"
+        onclick="showNextPokemon(${index})"
     ></button>`;
 }
 
@@ -72,11 +77,16 @@ function getHTMLForDialogDetails(index) {
 function getHTMLForOverview(index) {
     return `
     <p>
-        Lorem ipsum dolor sit amet consectetur
-        adipisicing elit. Corrupti illo aperiam
-        accusamus nemo autem a quisquam vitae modi, quo
-        eius iste recusandae fuga eveniet animi
-        molestias magnam nisi consequatur possimus?
+        ${
+            allPokemonSpecies[index].flavor_text_entries
+                .find(
+                    (entry) =>
+                        entry.language.name === "en" &&
+                        entry.version.name === "x",
+                )
+                ?.flavor_text.replace(/\s+/g, " ") ??
+            "No description available."
+        }
     </p>
     <hr />
     <div class="overview-stats">
@@ -96,7 +106,11 @@ function getHTMLForOverview(index) {
         </div>
         <div class="overview-stat">
             <p class="stat-headline">Category</p>
-            <p>Seed Pokémon</p>
+            <p>${
+                allPokemonSpecies[index].genera.find(
+                    (entry) => entry.language.name === "en",
+                )?.genus ?? "Unknown"
+            }</p>
         </div>
         <div class="overview-stat">
             <p class="stat-headline">Ability</p>

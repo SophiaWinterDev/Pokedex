@@ -32,12 +32,66 @@ h1 {
     padding: 20px;
     border-radius: 15px;
     corner-shape: bevel;
+
+    position: relative;
+    overflow: hidden;
+    transform-origin: center center;
+    transform: perspective(700px) rotateX(var(--rx, 0deg))
+        rotateY(var(--ry, 0deg)) scale(var(--scale, 1));
+    transition:
+        transform 0.14s ease-out,
+        box-shadow 0.2s ease-out;
+    will-change: transform;
+    --holo-1: rgba(255, 110, 199, 0.28);
+    --holo-2: rgba(120, 220, 255, 0.32);
+    --holo-3: rgba(140, 255, 180, 0.26);
+}
+
+.card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    mix-blend-mode: color-dodge;
+    background-image:
+        radial-gradient(
+            circle at var(--mx, 50%) var(--my, 50%),
+            rgba(255, 255, 255, 0.15) 0%,
+            rgba(255, 255, 255, 0.08) 32%,
+            transparent 65%
+        ),
+        linear-gradient(
+            115deg,
+            transparent 20%,
+            var(--holo-1) 36%,
+            var(--holo-2) 50%,
+            var(--holo-3) 64%,
+            transparent 80%
+        );
+    background-size:
+        100% 100%,
+        240% 240%;
+    background-position:
+        center,
+        var(--hx, 50%) var(--hy, 50%);
+    transition: opacity 0.22s ease-out;
+}
+
+.card.back {
+    transition:
+        transform 0.35s ease-out,
+        box-shadow 0.35s ease-out;
 }
 
 .card:hover {
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
-    scale: 1.005;
+    box-shadow: 0 18px 34px rgba(0, 0, 0, 0.45);
     cursor: pointer;
+}
+
+.card:hover::after {
+    opacity: 1;
 }
 
 .card-content {
