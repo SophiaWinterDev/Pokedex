@@ -5,8 +5,10 @@ let allPokemonSpecies = [];
 let allPokemon = [];
 
 let tiltFrame = 0;
+const MOBILE_VIEW = window.matchMedia("(max-width: 1099px)");
 
 async function init() {
+    MOBILE_VIEW.addEventListener("change", closeCardDialog);
     pokedex = await getDataForPokedex();
     await loadPokemon();
     renderPokemon();
@@ -89,11 +91,30 @@ function renderTypes(pokemonIndex) {
 // #region dialog
 function openCardDialog(index) {
     showPokemon(index);
-    document.getElementById("cardDialog").showModal();
+    if (MOBILE_VIEW.matches) {
+        openMobileDialog();
+    } else {
+        openSidebar();
+    }
 }
 
 function closeCardDialog() {
     document.getElementById("cardDialog").close();
+    document.getElementById("pokemonSidebar").classList.remove("is-open");
+}
+
+function openMobileDialog() {
+    const DIALOG_REF = document.getElementById("cardDialog");
+    const LAYOUT_REF = document.getElementById("dialogLayout");
+    DIALOG_REF.appendChild(LAYOUT_REF);
+    DIALOG_REF.showModal();
+}
+
+function openSidebar() {
+    const SIDEBAR_REF = document.getElementById("pokemonSidebar");
+    const LAYOUT_REF = document.getElementById("dialogLayout");
+    SIDEBAR_REF.appendChild(LAYOUT_REF);
+    SIDEBAR_REF.classList.add("is-open");
 }
 
 function bubblingPrevention(event) {

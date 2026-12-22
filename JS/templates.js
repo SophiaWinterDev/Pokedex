@@ -47,7 +47,7 @@ function getHTMLForDialogImage(index) {
         aria-label="Show previous Pokémon"
         onclick="showPreviousPokemon(${index})"
     ></button>
-    <img src="${allPokemon[index].sprites.front_default}" alt="${allPokemon[index].name}" />
+    <img class="${allPokemon[index].types[0].type.name}" src="${allPokemon[index].sprites.front_default}" alt="${allPokemon[index].name}" />
     <button
         class="next-button"
         aria-label="Show next Pokémon"
