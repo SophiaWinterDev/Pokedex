@@ -27,13 +27,20 @@
                     <p>Pokédex</p>
                 </a>
                 <search>
-                    <form class="search-bar">
+                    <form class="search-bar" onsubmit="searchForPokemon(event)">
                         <input
                             class="search-input"
                             id="searchInput"
+                            type="search"
                             placeholder="Search Pokémon..."
+                            autocomplete="off"
+                            oninput="resetSearch()"
                         />
-                        <button type="submit" class="search-button"></button>
+                        <button
+                            type="submit"
+                            class="search-button"
+                            aria-label="Search Pokémon"
+                        ></button>
                     </form>
                 </search>
             </header>

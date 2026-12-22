@@ -68,11 +68,12 @@ async function loadPokemon() {
     renderPokemon();
 }
 
-function renderPokemon() {
+function renderPokemon(pokemonList = allPokemon) {
     const GALLERY_REF = document.getElementById("pokemonGallery");
     GALLERY_REF.innerHTML = "";
-    for (let index = 0; index < allPokemon.length; index++) {
-        GALLERY_REF.innerHTML += getHTMLForCard(index);
+    for (let index = 0; index < pokemonList.length; index++) {
+        let pokemonIndex = allPokemon.indexOf(pokemonList[index]);
+        GALLERY_REF.innerHTML += getHTMLForCard(pokemonIndex);
     }
 }
 
@@ -86,6 +87,24 @@ function renderTypes(pokemonIndex) {
         typesHTML += getHTMLForTypes(pokemonIndex, index);
     }
     return typesHTML;
+}
+
+function searchForPokemon(event) {
+    event.preventDefault();
+    const INPUT_REF = document.getElementById("searchInput");
+    const searchValue = INPUT_REF.value.trim().toLowerCase();
+    if (searchValue.length < 3) return;
+    let search = allPokemon.filter((item) =>
+        item.name.toLowerCase().includes(INPUT_REF.value.toLowerCase()),
+    );
+    renderPokemon(search);
+}
+
+function resetSearch() {
+    const INPUT_REF = document.getElementById("searchInput");
+    if (INPUT_REF.value === "") {
+        renderPokemon();
+    }
 }
 
 // #region dialog
