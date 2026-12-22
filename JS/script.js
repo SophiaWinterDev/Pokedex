@@ -5,6 +5,7 @@ let allPokemonSpecies = [];
 let allPokemon = [];
 
 let tiltFrame = 0;
+let activeTab = "overview";
 const MOBILE_VIEW = window.matchMedia("(max-width: 1099px)");
 
 async function init() {
@@ -109,6 +110,11 @@ function resetSearch() {
 
 // #region dialog
 function openCardDialog(index) {
+    const DIALOG_REF = document.getElementById("cardDialog");
+    const SIDEBAR_REF = document.getElementById("pokemonSidebar");
+    if (!DIALOG_REF.open && !SIDEBAR_REF.classList.contains("is-open")) {
+        activeTab = "overview";
+    }
     showPokemon(index);
     if (MOBILE_VIEW.matches) {
         openMobileDialog();
@@ -141,9 +147,13 @@ function bubblingPrevention(event) {
 }
 
 function renderTab(category, index) {
+    activeTab = category;
     const DETAILS_CONTENT_REF = document.getElementById("detailsContent");
     document.querySelectorAll("button.tab-button").forEach((button) => {
-        button.classList.toggle("tab-active");
+        button.classList.toggle(
+            "tab-active",
+            button.dataset.category === category,
+        );
     });
     if (category === "overview") {
         DETAILS_CONTENT_REF.innerHTML = getHTMLForOverview(index);
@@ -160,7 +170,7 @@ function showPokemon(index) {
     IMAGE_REF.innerHTML = getHTMLForDialogImage(index);
     DETAILS_REF.innerHTML = getHTMLForDialogDetails(index);
     const DETAILS_CONTENT_REF = document.getElementById("detailsContent");
-    DETAILS_CONTENT_REF.innerHTML = getHTMLForOverview(index);
+    renderTab(activeTab, index);
 }
 
 function showPreviousPokemon(index) {
@@ -172,7 +182,7 @@ function showPreviousPokemon(index) {
 }
 
 function showNextPokemon(index) {
-    if (index < allPokemon.length) {
+    if (index < allPokemon.length - 1) {
         index++;
         showPokemon(index);
     }

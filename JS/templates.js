@@ -59,13 +59,15 @@ function getHTMLForDialogDetails(index) {
     return `
     <div class="tabs">
         <button
-            class="tab-button tab-active"
+            class="tab-button"
+            data-category="overview"
             onclick="renderTab('overview', ${index})"
         >
             Overview
         </button>
         <button
             class="tab-button"
+            data-category="stats"
             onclick="renderTab('stats', ${index})"
         >
             Base Stats
